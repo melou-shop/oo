@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="th" style="--bg-outer: #FDF5F7; --bg-dot: #F2D7DF; --card-bg: #FFFCFD; --banner-start: #FBEAF0; --banner-end: #FFFCFD; --surface-tint: #F9EFF2; --border-color: #F0DCE3; --text-main: #38252B; --text-sub: #87636E; --text-muted: #B5949E; --accent: #DF8FA4; --accent-text: #FFFFFF; --heart-color: #DF8FA4; --font-main: 'Plus Jakarta Sans', 'Anuphan', sans-serif;">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PAY TO MELOU • MELOU STUDIO</title>
+
+  <!-- Google Fonts: Anuphan, Plus Jakarta Sans, IBM Plex Sans Thai, Prompt -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cute: ['var(--font-main)', 'Anuphan', 'sans-serif'],
+            sans: ['var(--font-main)', 'Plus Jakarta Sans', 'Anuphan', 'sans-serif'],
+          },
+          colors: {
+            mono: {
+              bg: 'var(--bg-outer)',
+              card: 'var(--card-bg)',
+              surface: 'var(--surface-tint)',
+              border: 'var(--border-color)',
+              ink: 'var(--text-main)',
+              sub: 'var(--text-sub)',
+              muted: 'var(--text-muted)',
+              accent: 'var(--accent)',
+              accentText: 'var(--accent-text)',
+            },
+          },
+          boxShadow: {
+            card: '0 12px 36px -8px rgba(56, 37, 43, 0.07), 0 4px 12px -2px rgba(56, 37, 43, 0.03)',
+            soft: '0 4px 14px rgba(56, 37, 43, 0.04)',
+            pill: '0 2px 10px rgba(56, 37, 43, 0.06)',
+          },
+          animation: {
+            pop: 'pop 0.24s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+          },
+          keyframes: {
+            pop: {
+              '0%': { transform: 'scale(0.95)', opacity: '0' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --font-main: 'Plus Jakarta Sans', 'Anuphan', sans-serif;
+      --bg-outer: #FDF5F7;
+      --bg-dot: #F2D7DF;
+      --card-bg: #FFFCFD;
+      --banner-start: #FBEAF0;
+      --banner-end: #FFFCFD;
+      --surface-tint: #F9EFF2;
+      --border-color: #F0DCE3;
+      --text-main: #38252B;
+      --text-sub: #87636E;
+      --text-muted: #B5949E;
+      --accent: #DF8FA4;
+      --accent-text: #FFFFFF;
+      --heart-color: #DF8FA4;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      background-image: radial-gradient(var(--bg-dot) 1.25px, transparent 1.25px);
+      background-size: 18px 18px;
+      color: var(--text-main);
+      font-family: var(--font-main);
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    .banner-pattern {
+      background: linear-gradient(180deg, var(--banner-start) 0%, var(--banner-end) 100%);
+      background-image:
+        radial-gradient(circle at 20% 30%, var(--surface-tint) 0%, transparent 55%),
+        radial-gradient(var(--bg-dot) 1px, transparent 1px);
+      background-size: 100% 100%, 14px 14px;
+      background-position: center;
+      transition: background 0.35s ease;
+    }
+
+    .banner-pattern.has-custom-bg {
+      background-size: cover !important;
+      background-position: center !important;
+      background-repeat: no-repeat !important;
+    }
+
+    @keyframes floatUpHeart {
+      0% {
+        transform: translateY(0) translateX(0) rotate(var(--rot, 0deg)) scale(0.85);
+        opacity: 0;
+      }
+      15% {
+        opacity: var(--max-op, 0.65);
+      }
+      50% {
+        transform: translateY(-45vh) translateX(var(--sway, 12px)) rotate(calc(var(--rot, 0deg) + 12deg)) scale(1);
+      }
+      85% {
+        opacity: var(--max-op, 0.65);
+      }
+      100% {
+        transform: translateY(-95vh) translateX(calc(var(--sway, 12px) * -0.6)) rotate(calc(var(--rot, 0deg) - 10deg)) scale(0.9);
+        opacity: 0;
+      }
+    }
+
+    .floating-heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 30;
+      animation: floatUpHeart var(--dur, 11s) linear forwards;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-outer);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--bg-dot);
+      border-radius: 9999px;
+    }
+
+    .tap-scale:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center py-4 px-3 sm:py-8 sm:px-4 selection:bg-mono-accent selection:text-mono-accentText">
+
+  <!-- Background Music Audio Element -->
+  <audio id="bgmAudio" src="bgm.mp3" loop preload="auto"></audio>
+
+  <!-- Floating Outlined Hearts Layer -->
+  <div id="hearts-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-30" aria-hidden="true"></div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" onclick="hideToast()" title="แตะเพื่อปิดข้อความแจ้งเตือน" class="fixed top-5 left-1/2 -translate-x-1/2 z-[90] transition-all duration-300 transform cursor-pointer opacity-0 -translate-y-3 pointer-events-none">
+    <div class="bg-mono-accent text-mono-accentText px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2 text-xs sm:text-sm font-medium whitespace-nowrap">
+      <span>♡</span>
+      <span id="toast-message">พร้อมใช้งาน ♡</span>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MAIN MOBILE-FIRST MINIMAL PAYMENT CARD                    -->
+  <!-- ========================================================= -->
+  <main class="relative z-10 w-full max-w-[440px] bg-mono-card rounded-[36px] border border-white/90 shadow-card overflow-hidden pb-6 transition-colors duration-300">
+
+    <!-- 1. Top Banner Area -->
+    <div id="main-banner" class="banner-pattern h-44 sm:h-48 w-full relative overflow-hidden">
+      <!-- Decorative Banner Hearts & Watermark -->
+      <svg class="absolute top-16 left-9 w-5 h-5 text-mono-ink/70 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"></path>
+      </svg>
+      <svg class="absolute top-4 left-1/2 -translate-x-6 w-3.5 h-3.5 text-mono-ink/60 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"></path>
+      </svg>
+      <svg class="absolute bottom-7 left-14 w-3.5 h-3.5 text-mono-ink/60 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"></path>
+      </svg>
+      <svg class="absolute bottom-7 right-11 w-4 h-4 text-mono-ink/70 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"></path>
+      </svg>
+      <div class="absolute top-16 right-16 text-center opacity-50 select-none pointer-events-none">
+        <div class="text-[10px] leading-none text-mono-sub">♡</div>
+        <div id="banner-watermark" class="text-[10px] font-semibold tracking-[0.2em] text-mono-sub uppercase">MELOU</div>
+      </div>
+
+      <!-- Top-Right Music & Floating Hearts Toggle -->
+      <button type="button" id="toggle-fx-btn" onclick="toggleAmbientEffects()" title="เปิด/ปิด เพลงพื้นหลัง (bgm.mp3) & หัวใจลอย" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/95 hover:bg-white border border-mono-border shadow-pill flex items-center justify-center text-mono-ink transition-all tap-scale cursor-pointer z-20">
+        <svg id="fx-icon-on" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"></path>
+        </svg>
+        <svg id="fx-icon-off" class="w-4 h-4 text-mono-ink" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- 2. Profile Avatar & Admin Pill Button -->
+    <div class="relative px-5 -mt-14 sm:-mt-16 flex flex-col items-center">
+      <!-- Circular Avatar -->
+      <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white p-1.5 shadow-card border border-mono-border/70 relative z-10">
+        <div class="w-full h-full rounded-full bg-mono-surface overflow-hidden flex items-center justify-center relative">
+          <img id="display-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="MELOU STUDIO" class="w-full h-full object-cover" onerror="this.classList.add('hidden'); document.getElementById('fallback-avatar').classList.remove('hidden');">
+          <div id="fallback-avatar" class="hidden w-full h-full flex flex-col items-center justify-center bg-mono-surface text-mono-ink">
+            <span class="text-xs text-mono-accent">♡</span>
+            <span class="text-base font-bold tracking-wider">MELOU</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Pill Button on the right below avatar -->
+      <div class="w-full flex justify-end -mt-3 mb-1 pr-1">
+        <button type="button" onclick="handleAdminButtonClick()" id="admin-pill-btn" class="px-3 py-1 rounded-full bg-white hover:bg-mono-surface border border-mono-border shadow-pill flex items-center gap-1.5 text-[11px] font-medium text-mono-ink transition-all tap-scale cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-mono-sub" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0012 15.75a7.488 7.488 0 00-5.982 2.975m11.963 0a9 9 0 10-11.963 0m11.963 0A8.966 8.966 0 0112 21a8.966 8.966 0 01-5.982-2.275M15 9.75a3 3 0 11-6 0 3 3 0 016 0z"></path>
+          </svg>
+          <span id="admin-pill-label">admin</span>
+        </button>
+      </div>
+
+      <!-- Store Name & Contact Line -->
+      <div class="text-center mt-0.5">
+        <p id="display-subtitle" class="text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] text-mono-sub uppercase">PAY TO MELOU</p>
+        <h1 id="display-title" class="text-xl sm:text-2xl font-bold tracking-tight text-mono-ink mt-0.5 font-serif">MELOU STUDIO</h1>
+        <p id="display-contact" class="text-xs font-medium text-mono-sub mt-1">line : @052kxtuh</p>
+      </div>
+    </div>
+
+    <!-- 3. Collapsible Accordion: "รบกวนอ่านก่อนโอนนะคะลูกค้า" -->
+    <div class="px-5 mt-5">
+      <div class="rounded-3xl bg-white border border-mono-border shadow-soft overflow-hidden transition-all">
+        <button type="button" onclick="toggleNoticeAccordion()" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-mono-surface/40 transition-colors cursor-pointer">
+          <span class="w-4"></span>
+          <span id="display-notice-title" class="text-xs sm:text-[13px] font-bold text-mono-ink text-center">รบกวนอ่านก่อนโอนนะคะลูกค้า</span>
+          <svg id="notice-chevron" class="w-4 h-4 text-mono-sub transition-transform duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"></path>
+          </svg>
+        </button>
+        <div id="notice-body" class="hidden px-5 pb-4 pt-2 border-t border-mono-border/70">
+          <ul id="display-notice-list" class="space-y-2 text-[11px] sm:text-xs text-mono-sub leading-relaxed list-disc pl-4">
+            <li>กรุณาตรวจสอบชื่อบัญชีและยอดเงินให้ถูกต้องก่อนกดโอนทุกครั้งนะคะ</li>
+            <li>โอนเงินเรียบร้อยแล้ว รบกวนส่งสลิปหลักฐานในแชททันทีเพื่อยืนยันออเดอร์ค่ะ</li>
+            <li>อย่าลืมใส่ Note Slip "ซื้อขายกับ MELOU" เพื่อป้องกันมิจฉาชีพแอบอ้างนะคะ</li>
+            <li>ขอสงวนสิทธิ์ไม่รับเปลี่ยนหรือคืนเงินทุกกรณี ยกเว้นความผิดพลาดจากทางร้านค่ะ ♡</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Payment Channels Section ("เลือกช่องทางชำระเงิน") -->
+    <div class="px-5 mt-5">
+      <h2 class="text-xs sm:text-[13px] font-bold text-mono-ink mb-3 px-0.5">เลือกช่องทางชำระเงิน</h2>
+
+      <div class="grid grid-cols-3 gap-2.5">
+        <!-- Channel 1: Bank Transfer -->
+        <button type="button" onclick="openPaymentModal('bank')" class="group bg-white hover:bg-mono-surface/50 border border-mono-border rounded-[24px] p-3 shadow-soft flex flex-col items-center text-center transition-all tap-scale cursor-pointer">
+          <div class="w-11 h-11 rounded-2xl bg-mono-surface flex items-center justify-center text-mono-ink mb-2.5 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11.584 2.376a.75.75 0 01.832 0l9 6a.75.75 0 11-.832 1.248L12 3.901 3.416 9.624a.75.75 0 01-.832-1.248l9-6z" />
+              <path fill-rule="evenodd" d="M20.25 10.332v9.918H21a.75.75 0 010 1.5H3a.75.75 0 010-1.5h.75v-9.918a.75.75 0 01.634-.74A49.109 49.109 0 0112 9c2.59 0 5.134.202 7.616.592a.75.75 0 01.634.74zm-7.5 2.418a.75.75 0 00-1.5 0v6.75a.75.75 0 001.5 0v-6.75zm3-.75a.75.75 0 01.75.75v6.75a.75.75 0 01-1.5 0v-6.75a.75.75 0 01.75-.75zM9 12.75a.75.75 0 00-1.5 0v6.75a.75.75 0 001.5 0v-6.75z" clip-rule="evenodd" />
+            </svg>
+          </div>
+          <span class="text-xs font-bold text-mono-ink leading-tight">โอนธนาคาร</span>
+          <span id="card-bank-name" class="text-[10px] text-mono-sub mt-0.5 truncate w-full">กรุงไทย ( KTB )</span>
+          <span class="text-[10px] font-medium text-mono-ink mt-2">แตะเพื่อดู &rsaquo;</span>
+        </button>
+
+        <!-- Channel 2: TrueMoney Wallet -->
+        <button type="button" onclick="openPaymentModal('truemoney')" class="group bg-white hover:bg-mono-surface/50 border border-mono-border rounded-[24px] p-3 shadow-soft flex flex-col items-center text-center transition-all tap-scale cursor-pointer">
+          <div class="w-11 h-11 rounded-2xl bg-mono-surface flex items-center justify-center text-mono-ink mb-2.5 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M2.273 5.625A4.483 4.483 0 015.25 4.5h13.5c1.141 0 2.183.425 2.977 1.125A3 3 0 0018.75 3H5.25a3 3 0 00-2.977 2.625zM2.273 8.625A4.483 4.483 0 015.25 7.5h13.5c1.141 0 2.183.425 2.977 1.125A3 3 0 0018.75 6H5.25a3 3 0 00-2.977 2.625zM5.25 9a3 3 0 00-3 3v6a3 3 0 003 3h13.5a3 3 0 003-3v-6a3 3 0 00-3-3H15a.75.75 0 00-.75.75 2.25 2.25 0 01-4.5 0A.75.75 0 009 9H5.25z" />
+            </svg>
+          </div>
+          <span class="text-xs font-bold text-mono-ink leading-tight">ทรูมันนี่</span>
+          <span class="text-[10px] text-mono-sub mt-0.5 truncate w-full">TrueMoney Wallet</span>
+          <span class="text-[10px] font-medium text-mono-ink mt-2">แตะเพื่อดู &rsaquo;</span>
+        </button>
+
+        <!-- Channel 3: QR Code -->
+        <button type="button" onclick="openPaymentModal('qr')" class="group bg-white hover:bg-mono-surface/50 border border-mono-border rounded-[24px] p-3 shadow-soft flex flex-col items-center text-center transition-all tap-scale cursor-pointer">
+          <div class="w-11 h-11 rounded-2xl bg-mono-surface flex items-center justify-center text-mono-ink mb-2.5 group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 013.75 9.375v-4.5zM3.75 14.625c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5a1.125 1.125 0 01-1.125-1.125v-4.5zM13.5 4.875c0-.621.504-1.125 1.125-1.125h4.5c.621 0 1.125.504 1.125 1.125v4.5c0 .621-.504 1.125-1.125 1.125h-4.5A1.125 1.125 0 0113.5 9.375v-4.5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z" />
+            </svg>
+          </div>
+          <span class="text-xs font-bold text-mono-ink leading-tight">QR Code</span>
+          <span class="text-[10px] text-mono-sub mt-0.5 truncate w-full">สแกนเพื่อชำระ</span>
+          <span class="text-[10px] font-medium text-mono-ink mt-2">แตะเพื่อดู &rsaquo;</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 5. Note Slip Bar -->
+    <div class="px-5 mt-5">
+      <div class="bg-white border border-mono-border rounded-[26px] p-3 pl-3.5 shadow-soft flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-full bg-mono-surface flex items-center justify-center shrink-0 text-mono-accent">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="text-[10px] text-mono-sub leading-tight">Note Slip</div>
+            <div id="display-note-slip" class="text-xs sm:text-[13px] font-bold text-mono-ink truncate">ซื้อขายกับ MELOU</div>
+          </div>
+        </div>
+        <button type="button" onclick="copyTextValue(shopData.noteSlip, 'คัดลอก Note Slip แล้ว ♡')" class="px-4 py-2 rounded-full bg-mono-accent text-mono-accentText text-xs font-semibold shadow-sm hover:opacity-95 transition-all tap-scale cursor-pointer shrink-0">
+          คัดลอก
+        </button>
+      </div>
+    </div>
+
+    <!-- 6. Footer Copyright -->
+    <footer class="mt-6 text-center px-5">
+      <p id="display-footer" class="text-[11px] text-mono-muted">© 2026 MELOU. All rights reserved.</p>
+    </footer>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- PAYMENT DETAILS MODAL (BANK / TRUEMONEY / QR CODE)        -->
+  <!-- ========================================================= -->
+  <div id="payment-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/35 backdrop-blur-xs">
+    <div class="bg-mono-card border border-mono-border rounded-[32px] shadow-card w-full max-w-[380px] p-5 relative animate-pop">
+      <button type="button" onclick="closePaymentModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-mono-surface hover:bg-mono-border flex items-center justify-center text-mono-sub hover:text-mono-ink text-xs cursor-pointer">✕</button>
+
+      <!-- Bank Transfer View -->
+      <div id="modal-view-bank" class="hidden space-y-4 text-center pt-1">
+        <div class="w-12 h-12 rounded-2xl bg-mono-surface text-mono-ink mx-auto flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.584 2.376a.75.75 0 01.832 0l9 6a.75.75 0 11-.832 1.248L12 3.901 3.416 9.624a.75.75 0 01-.832-1.248l9-6z" />
+            <path fill-rule="evenodd" d="M20.25 10.332v9.918H21a.75.75 0 010 1.5H3a.75.75 0 010-1.5h.75v-9.918a.75.75 0 01.634-.74A49.109 49.109 0 0112 9c2.59 0 5.134.202 7.616.592a.75.75 0 01.634.74zm-7.5 2.418a.75.75 0 00-1.5 0v6.75a.75.75 0 001.5 0v-6.75zm3-.75a.75.75 0 01.75.75v6.75a.75.75 0 01-1.5 0v-6.75a.75.75 0 01.75-.75zM9 12.75a.75.75 0 00-1.5 0v6.75a.75.75 0 001.5 0v-6.75z" clip-rule="evenodd" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-mono-ink">โอนผ่านบัญชีธนาคาร</h3>
+          <p id="modal-bank-name" class="text-xs text-mono-sub mt-0.5">กรุงไทย ( KTB )</p>
+        </div>
+        <div class="bg-white border border-mono-border rounded-2xl p-4 space-y-2">
+          <div class="text-[11px] text-mono-sub">เลขที่บัญชี</div>
+          <div id="modal-bank-number" class="text-xl font-bold tracking-wider text-mono-ink select-all">248-057-7554</div>
+          <div class="text-xs font-medium text-mono-sub pt-1 border-t border-mono-border/60">
+            ชื่อบัญชี: <span id="modal-bank-owner" class="text-mono-ink font-semibold">น.ส. เมลู สตูดิโอ</span>
+          </div>
+        </div>
+        <button type="button" onclick="copyTextValue(shopData.bankNumber.replace(/-/g, ''), 'คัดลอกเลขที่บัญชีแล้ว ♡')" class="w-full py-3 rounded-2xl bg-mono-accent text-mono-accentText text-xs font-bold shadow-sm hover:opacity-95 transition-all tap-scale cursor-pointer">
+          คัดลอกเลขที่บัญชี
+        </button>
+      </div>
+
+      <!-- TrueMoney Wallet View -->
+      <div id="modal-view-truemoney" class="hidden space-y-4 text-center pt-1">
+        <div class="w-12 h-12 rounded-2xl bg-mono-surface text-mono-ink mx-auto flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M2.273 5.625A4.483 4.483 0 015.25 4.5h13.5c1.141 0 2.183.425 2.977 1.125A3 3 0 0018.75 3H5.25a3 3 0 00-2.977 2.625zM2.273 8.625A4.483 4.483 0 015.25 7.5h13.5c1.141 0 2.183.425 2.977 1.125A3 3 0 0018.75 6H5.25a3 3 0 00-2.977 2.625zM5.25 9a3 3 0 00-3 3v6a3 3 0 003 3h13.5a3 3 0 003-3v-6a3 3 0 00-3-3H15a.75.75 0 00-.75.75 2.25 2.25 0 01-4.5 0A.75.75 0 009 9H5.25z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-mono-ink">TrueMoney Wallet</h3>
+          <p class="text-xs text-mono-sub mt-0.5">โอนเข้าบัญชีทรูมันนี่วอลเล็ท</p>
+        </div>
+        <div class="bg-white border border-mono-border rounded-2xl p-4 space-y-2">
+          <div class="text-[11px] text-mono-sub">เบอร์ TrueMoney Wallet</div>
+          <div id="modal-tm-number" class="text-xl font-bold tracking-wider text-mono-ink select-all">000-000-0000</div>
+          <div class="text-xs font-medium text-mono-sub pt-1 border-t border-mono-border/60">
+            ชื่อวอลเล็ท: <span id="modal-tm-owner" class="text-mono-ink font-semibold">เมลู สตูดิโอ</span>
+          </div>
+        </div>
+        <button type="button" onclick="copyTextValue(shopData.trueMoneyNumber.replace(/-/g, ''), 'คัดลอกเบอร์ TrueMoney แล้ว ♡')" class="w-full py-3 rounded-2xl bg-mono-accent text-mono-accentText text-xs font-bold shadow-sm hover:opacity-95 transition-all tap-scale cursor-pointer">
+          คัดลอกเบอร์วอลเล็ท
+        </button>
+      </div>
+
+      <!-- QR Code View -->
+      <div id="modal-view-qr" class="hidden space-y-4 text-center pt-1">
+        <div>
+          <h3 class="text-base font-bold text-mono-ink">สแกน QR Code พร้อมเพย์</h3>
+          <p class="text-xs text-mono-sub mt-0.5">รองรับทุกแอปธนาคารในประเทศไทย</p>
+        </div>
+        <div class="bg-white border border-mono-border rounded-3xl p-4 flex flex-col items-center">
+          <div class="w-48 h-48 rounded-2xl bg-mono-surface/60 border border-mono-border/70 p-2.5 flex items-center justify-center overflow-hidden">
+            <img id="modal-qr-image" src="" alt="QR Code ชำระเงิน" class="w-full h-full object-contain rounded-xl">
+          </div>
+          <div class="mt-3 text-xs font-semibold text-mono-ink" id="modal-pp-owner">น.ส. เมลู สตูดิโอ</div>
+          <div class="text-[11px] text-mono-sub mt-0.5">พร้อมเพย์: <span id="modal-pp-number">000-000-0000</span></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="copyTextValue(shopData.promptPayNumber.replace(/-/g, ''), 'คัดลอกรหัสพร้อมเพย์แล้ว ♡')" class="py-2.5 px-3 rounded-2xl bg-mono-surface hover:bg-mono-border text-mono-ink text-xs font-semibold transition-all tap-scale cursor-pointer">
+            คัดลอกพร้อมเพย์
+          </button>
+          <button type="button" onclick="downloadQrImage()" class="py-2.5 px-3 rounded-2xl bg-mono-accent text-mono-accentText text-xs font-semibold shadow-sm hover:opacity-95 transition-all tap-scale cursor-pointer">
+            บันทึกรูป QR
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- ADMIN PIN LOGIN MODAL                                     -->
+  <!-- ========================================================= -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/35 backdrop-blur-xs">
+    <div class="bg-mono-card border border-mono-border rounded-[32px] shadow-card w-full max-w-[340px] p-5 text-center space-y-4 relative animate-pop">
+      <button type="button" onclick="closePinModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-mono-surface hover:bg-mono-border flex items-center justify-center text-mono-sub hover:text-mono-ink text-xs cursor-pointer">✕</button>
+
+      <div class="w-12 h-12 rounded-full bg-mono-surface text-mono-accent mx-auto flex items-center justify-center">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+        </svg>
+      </div>
+
+      <div>
+        <h3 class="text-base font-bold text-mono-ink">ยืนยันตัวตนแอดมิน</h3>
+        <p class="text-xs text-mono-sub mt-0.5">กรอกรหัสผ่าน PIN เพื่อแก้ไขข้อมูลร้านค้า</p>
+      </div>
+
+      <form onsubmit="submitPinLogin(event)" class="space-y-3">
+        <input type="password" id="pin-login-input" inputmode="numeric" maxlength="12" placeholder="กรอกรหัสผ่าน PIN" class="w-full px-4 py-3 rounded-2xl bg-white border border-mono-border text-center text-base font-bold tracking-[0.3em] text-mono-ink focus:outline-none focus:border-mono-accent">
+        <button type="submit" class="w-full py-3 rounded-2xl bg-mono-accent text-mono-accentText text-xs font-bold shadow-sm hover:opacity-95 transition-all tap-scale cursor-pointer">
+          ปลดล็อกเข้าสู่ระบบแอดมิน
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- FULL ADMIN SETTINGS MODAL (STRICTLY ADMIN ONLY)           -->
+  <!-- ========================================================= -->
+  <div id="admin-settings-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center sm:p-4 bg-black/40 backdrop-blur-xs">
+    <div class="bg-mono-card border border-mono-border rounded-t-[34px] sm:rounded-[34px] shadow-card w-full max-w-[460px] max-h-[92vh] flex flex-col overflow-hidden animate-pop">
+
+      <!-- Modal Sticky Header -->
+      <div class="px-5 py-4 bg-white border-b border-mono-border flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-mono-accent text-mono-accentText flex items-center justify-center shadow-xs">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-mono-ink leading-tight">ตั้งค่าร้านค้า &amp; โทนสี (Admin)</h2>
+            <p class="text-[10px] text-mono-sub">แก้ไขได้เฉพาะแอดมินที่ปลดล็อกแล้วเท่านั้น</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="lockAdminMode()" class="px-3 py-1.5 rounded-full bg-mono-surface hover:bg-mono-border text-mono-ink text-xs font-semibold flex items-center gap-1 cursor-pointer tap-scale">
+            <span>🔒</span>
+            <span>ล็อค</span>
+          </button>
+          <button type="button" onclick="closeAdminSettingsModal()" class="w-8 h-8 rounded-full bg-mono-surface hover:bg-mono-border flex items-center justify-center text-mono-sub hover:text-mono-ink text-xs cursor-pointer">✕</button>
+        </div>
+      </div>
+
+      <!-- Modal Scrollable Content -->
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+
+        <!-- Intro Tip Box -->
+        <div class="p-3.5 rounded-2xl bg-mono-surface/90 border border-mono-border/70 text-[11px] text-mono-sub leading-relaxed">
+          ปรับเปลี่ยนโทนสี ฟอนต์มินิมอล ข้อความกล่องอ่านก่อนโอน และข้อมูลรับเงินได้ด้านล่าง เมื่อกด <strong class="text-mono-ink">"บันทึกการตั้งค่า"</strong> ระบบจะจำค่าไว้และซิงค์ขึ้น Firebase ให้ทันที
+        </div>
+
+        <!-- Section: Admin PIN Security -->
+        <div class="bg-white border border-mono-border rounded-3xl p-4 space-y-2.5 shadow-soft">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-bold text-mono-ink">ความปลอดภัยรหัสผ่านหน้า ADMIN</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-mono-surface text-[10px] font-medium text-mono-sub">ค่าเริ่มต้น: 1234</span>
+          </div>
+          <label class="block text-[11px] text-mono-sub">รหัสผ่าน / PIN สำหรับเข้าหน้าตั้งค่า</label>
+          <div class="flex gap-2">
+            <input type="password" id="cfg-admin-pin" value="1234" class="flex-1 px-3.5 py-2 rounded-2xl bg-white border border-mono-border text-xs font-semibold text-mono-ink focus:outline-none focus:border-mono-accent">
+            <button type="button" onclick="toggleCfgPinVisibility()" id="cfg-pin-toggle-btn" class="px-4 py-2 rounded-2xl bg-mono-surface hover:bg-mono-border text-xs font-medium text-mono-ink cursor-pointer">แสดง</button>
+          </div>
+          <p class="text-[10px] text-mono-muted leading-relaxed">รหัสนี้จะถูกเก็บไว้ในไฟล์ที่ส่งออกด้วย แนะนำให้เปลี่ยนรหัสก่อนส่งมอบให้ลูกค้าค่ะ</p>
+        </div>
+
+        <!-- Section 0: Theme Colors & Minimal Fonts -->
+        <div class="bg-white border border-mono-border rounded-3xl p-4 space-y-3 shadow-soft">
+          <h3 class="text-xs font-bold text-mono-ink">0. โทนสีหน้าเว็บไซต์ &amp; ฟอนต์มินิมอล</h3>
+          <p class="text-[11px] text-mono-sub">เลือกชุดโทนสีสำเร็จรูป (คลิกเพื่อดูตัวอย่างทันที)</p>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-theme-key="cloud" onclick="applyThemePreset('cloud')" class="theme-pill-btn px-3 py-2.5 rounded-2xl border border-mono-border hover:bg-mono-surface/60 flex items-center gap-2.5 text-left transition-all cursor-pointer">
+              <span class="w-4 h-4 rounded-full shrink-0" style="background:#252426"></span>
+              <span class="text-xs font-medium text-mono-ink">ขาวคลีน</span>
+            </button>
+            <button type="button" data-theme-key="sky" onclick="applyThemePreset('sky')" class="theme-pill-btn px-3 py-2.5 rounded-2xl border border-mono-border hover:bg-mono-surface/60 flex items-center gap-2.5 text-left transition-all cursor-pointer">
+              <span class="w-4 h-4 rounded-full shrink-0" style="background:#6FA3D2"></span>
+              <span class="text-xs font-medium text-mono-ink">ฟ้าพาสเทล</span>
+            </button>
+            <button type="button" data-theme-key="blush" onclick="applyThemePreset('blush')" class="theme-pill-btn px-3 py-2.5 rounded-2xl border border-mono-border hover:bg-mono-surface/60 flex items-center gap-2.5 text-left transition-all cursor-pointer">
+              <span class="w-4 h-4 rounded-full shrink-0" style="background:#DF8FA4"></span>
+              <span class="text-xs font-medium text-mono-ink">ชมพูนมสด</span>
+            </button>
+            <button type="button" data-theme-key="latte" onclick="applyThemePreset('latte')" class="theme-pill-btn px-3 py-2.5 rounded-2xl border border-mono-border hover:bg-mono-surface/60 flex items-center gap-2.5 text-left transition-all cursor-pointer">
+              <span class="w-4 h-4 rounded-full shrink-0" style="background:#9B7E66"></span>
+              <span class="text-xs font-medium text-mono-ink">ครีมลาเต้</span>
+            </button>
+            <button type="button" data-theme-key="matcha" onclick="applyThemePreset('matcha')" class="theme-pill-btn px-3 py-2.5 rounded-2xl border border-mono-border hover:bg-mono-surface/60 flex items-center gap-2.5 text-left transition-all cursor-pointer">
+              <span class="w-4 h-4 rounded-full shrink-0" style="background:#6E9478"></span>
+              <span class="text-xs font-medium text-mono-ink">เขียวมัทฉะ</span>
+            </button>
+            <button type="button" data-theme-key="lavender" onclick="applyThemePreset('lavender')" class="theme-pill-btn px-3 py-2.5 rounded-2xl border border-mono-border hover:bg-mono-surface/60 flex items-center gap-2.5 text-left transition-all cursor-pointer">
+              <span class="w-4 h-4 rounded-full shrink-0" style="background:#9683C7"></span>
+              <span class="text-xs font-medium text-mono-ink">ม่วงพาสเทล</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <div>
+              <label class="block text-[11px] text-mono-sub mb-1">ปรับสีพื้นหลังเอง</label>
+              <label class="flex items-center gap-2.5 px-3 py-2 rounded-2xl border border-mono-border bg-white cursor-pointer">
+                <input type="color" id="cfg-bg-color" value="#FDF5F7" onchange="applyCustomBgColor(this.value)" class="w-6 h-6 rounded-lg border-0 p-0 bg-transparent cursor-pointer">
+                <span class="text-xs text-mono-ink">สีพื้นหลัง</span>
+              </label>
+            </div>
+            <div>
+              <label class="block text-[11px] text-mono-sub mb-1">ปรับสีปุ่มหลักเอง</label>
+              <label class="flex items-center gap-2.5 px-3 py-2 rounded-2xl border border-mono-border bg-white cursor-pointer">
+                <input type="color" id="cfg-accent-color" value="#DF8FA4" onchange="applyCustomAccentColor(this.value)" class="w-6 h-6 rounded-lg border-0 p-0 bg-transparent cursor-pointer">
+                <span class="text-xs text-mono-ink">สีปุ่ม/หัวใจ</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-mono-sub mb-1">รูปแบบฟอนต์มินิมอล</label>
+            <select id="cfg-font-family" onchange="applyFontChoice(this.value)" class="w-full px-3.5 py-2.5 rounded-2xl bg-mono-surface border border-mono-border text-xs font-medium text-mono-ink focus:outline-none">
+              <option value="'Plus Jakarta Sans', 'Anuphan', sans-serif">Anuphan + Plus Jakarta Sans (คลีนทันสมัย แนะนำ)</option>
+              <option value="'IBM Plex Sans Thai', 'Plus Jakarta Sans', sans-serif">IBM Plex Sans Thai (อ่านง่าย สบายตา)</option>
+              <option value="'Prompt', 'Plus Jakarta Sans', sans-serif">Prompt (กลมมน น่ารักมินิมอล)</option>
+            </select>
+          </div>
+
+          <!-- Banner Background Changer ("เปลี่ยนปก") Inside Admin Modal -->
+          <div class="pt-2.5 border-t border-mono-border/70 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-mono-ink">เปลี่ยนปกหน้าเว็บ (พื้นหลังแบนเนอร์)</span>
+              <button type="button" onclick="resetBannerBackground()" class="text-[11px] text-mono-sub underline hover:text-mono-ink cursor-pointer">คืนค่าพื้นหลังเดิม</button>
+            </div>
+
+            <label class="w-full py-2.5 px-3.5 rounded-2xl bg-mono-surface hover:bg-mono-border/70 text-mono-ink text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+              <span>เปลี่ยนปก • เลือกรูปจากเครื่อง</span>
+              <input type="file" id="banner-file-input" accept="image/*" onchange="handleBannerFileUpload(event)" class="hidden">
+            </label>
+
+            <div class="flex gap-1.5">
+              <input type="url" id="banner-url-input" placeholder="หรือวางลิงก์รูปปกหน้าเว็บ (https://...)" class="flex-1 px-3.5 py-2 rounded-2xl bg-white border border-mono-border text-xs text-mono-ink focus:outline-none focus:border-mono-accent">
+              <button type="button" onclick="applyBannerUrl()" class="px-4 py-2 rounded-2xl bg-mono-accent text-mono-accentText text-xs font-bold cursor-pointer tap-scale shrink-0">ใช้รูปปก</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 1: Store Profile Information -->
+        <div class="bg-white border border-mono-border rounded-3xl p-4 space-y-3 shadow-soft">
+          <h3 class="text-xs font-bold text-mono-ink">1. ข้อมูลโปรไฟล์ร้าน</h3>
+
+          <div class="flex items-center gap-3.5">
+            <img id="cfg-avatar-preview" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" alt="Preview" class="w-16 h-16 rounded-full object-cover border border-mono-border bg-mono-surface shrink-0">
+            <div class="space-y-1.5">
+              <label class="inline-block px-3.5 py-1.5 rounded-full bg-mono-surface hover:bg-mono-border text-xs font-semibold text-mono-ink cursor-pointer transition-colors">
+                เปลี่ยนรูปโปรไฟล์ร้าน
+                <input type="file" id="cfg-avatar-file" accept="image/*" onchange="handleAvatarUpload(event)" class="hidden">
+              </label>
+              <div>
+                <button type="button" onclick="resetDefaultAvatar()" class="text-[11px] text-mono-sub underline hover:text-mono-ink cursor-pointer">ใช้รูปโลโก้มินิมอลเริ่มต้น</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-mono-sub mb-1">ข้อความเล็กด้านบน</label>
+              <input type="text" id="cfg-subtitle" value="PAY TO MELOU" class="w-full px-3 py-2 rounded-2xl bg-white border border-mono-border text-xs text-mono-ink focus:outline-none focus:border-mono-accent">
+            </div>
+            <div>
+              <label class="block text-[11px] text-mono-sub mb-1">ชื่อร้านตัวหนา</label>
+              <input type="text" id="cfg-title" value="MELOU STUDIO" class="w-full px-3 py-2 rounded-2xl bg-white border border-mono-border text-xs font-bold text-mono-ink focus:outline-none focus:border-mono-accent">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-mono-sub mb-1">ช่องทางติดต่อ (เช่น line @melou)</label>
+              <input type="text" id="cfg-contact" value="line : @052kxtuh" class="w-full px-3 py-2 rounded-2xl bg-white border border-mono-border text-xs text-mono-ink focus:outline-none focus:border-mono-accent">
+            </div>
+            <div>
+              <label class="block text-[11px] text-mono-sub mb-1">ข้อความ Note Slip</label>
+              <input type="text" id="cfg-note-slip" value="ซื้อขายกับ MELOU" class="w-full px-3 py-2 rounded-2xl bg-white border border-mono-border text-xs text-mono-ink focus:outline-none focus:border-mono-accent">
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Edit "อ่านก่อนโอนนะคะ" Box -->
+        <div class="bg-white border border-mono-border rounded-3xl p-4 space-y-2.5 shadow-soft">
+          <h3 class="text-xs font-bold text-mono-ink">2. แก้ไขกล่อง "อ่านก่อนโอนนะคะ"</h3>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="addNoticeLine()" class="px-3 py-1.5 rounded-full bg-mono-surface hover:bg-mono-border text-[11px] font-semibold text-mono-ink cursor-pointer">+ เพิ่มบรรทัด</button>
+            <button type="button" onclick="resetNoticeLines()" class="px-3 py-1.5 rounded-full bg-mono-surface/70 hover:bg-mono-border text-[11px] font-medium text-mono-sub cursor-pointer">รีเซ็ตข้อความเดิม</button>
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-mono-sub mb-1">ชื่อหัวข้อกล่องข้อความ</label>
+            <input type="text" id="cfg-notice-title" value="รบกวนอ่านก่อนโอนนะคะลูกค้า" class="w-full px-3.5 py-2 rounded-2xl bg-white border border-mono-border text-xs font-medium text-mono-ink focus:outline-none focus:border-mono-accent">
+          </div>
+
+          <p class="text-[10px] text-mono-sub leading-relaxed">
+            พิมพ์หรือแก้ไขรายละเอียดได้อิสระ <strong class="text-mono-ink">1 บรรทัด = 1 หัวข้อย่อย</strong> ระบบจะบันทึกและซิงค์ขึ้น Firebase อัตโนมัติค่ะ
+          </p>
+
+          <textarea id="cfg-notice-lines" rows="5" class="w-full p-3.5 rounded-2xl bg-white border border-mono-border text-xs text-mono-ink leading-relaxed focus:outline-none focus:border-mono-accent"></textarea>
+        </div>
+
+        <!-- Section 3: Bank Account -->
+        <div class="bg-white border border-mono-border rounded-3xl p-4 space-y-2.5 shadow-soft">
+          <h3 class="text-xs font-bold text-mono-ink">3. บัญชีธนาคาร</h3>
+
+          <div>
+            <label class="block text-[11px] text-mono-sub mb-1">ชื่อธนาคาร (แสดงใต้หัวข้อโอนธนาคาร)</label>
+            <input type="text" id="cfg-bank-name" value="กรุงไทย ( KTB )" class="w-full px-3.5 py-2 rounded-2xl bg-white border border-mono-border text-xs text-mono-ink focus:outline-none focus:border-mono-accent">
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-mono-sub mb-1">เลขที่บัญชี</label>
+              <input type="text" id="cfg-bank-number" value="248-057-7554" class="w-full px-3 py-2 rounded-2xl bg-white border border-mono-border text-xs font-medium text-mono-ink focus:outline-none focus:border-mono-accent">
+            </div>
+            <div>
+              <label class="block text-[11px] text-mono-sub mb-1">ชื่อบัญชี</label>
+              <input type="text" id="cfg-bank-owner" value="น.ส. เมลู สตูดิโอ" class="w-full px-3 py-2 rounded-2xl bg-white border border-mono-border text-xs text-mono-ink focus:outline-none focus:border-mono-accent">
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4: TrueMoney & QR Code PromptPay -->
+        <div class="bg-white border border-mono-border rounded-3xl p-4 space-y-3 shadow-soft">
+          <h3 class="text-xs font-bold text-mono-ink">4. ทรูมันนี่ &amp; QR CODE พร้อมเพย์</h3>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-mono-sub mb-1">เบอร์ TrueMoney Wallet</label>
+              <input type="text" id="cfg-tm-number" value="000-000-0000" class="w-full px-3 py-2 rounded-2xl bg-white border border-mono-border text-xs text-mono-ink focus:outline-none focus:border-mono-accent">
+            </div>
+            <div>
+              <label class="block text-[11px] text-mono-sub mb-1">ชื่อวอลเล็ท</label>
+              <input type="text" id="cfg-tm-owner" value="เมลู สตูดิโอ" class="w-full px-3 py-2 rounded-2xl bg-white border border-mono-border text-xs text-mono-ink focus:outline-none focus:border-mono-accent">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-mono-sub mb-1">เบอร์/รหัสพร้อมเพย์ (ใต้ QR)</label>
+              <input type="text" id="cfg-pp-number" value="000-000-0000" class="w-full px-3 py-2 rounded-2xl bg-white border border-mono-border text-xs text-mono-ink focus:outline-none focus:border-mono-accent">
+            </div>
+            <div>
+              <label class="block text-[11px] text-mono-sub mb-1">ชื่อบัญชีพร้อมเพย์</label>
+              <input type="text" id="cfg-pp-owner" value="น.ส. เมลู สตูดิโอ" class="w-full px-3 py-2 rounded-2xl bg-white border border-mono-border text-xs text-mono-ink focus:outline-none focus:border-mono-accent">
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <label class="px-4 py-2 rounded-full bg-mono-surface hover:bg-mono-border text-xs font-semibold text-mono-ink cursor-pointer transition-colors">
+              อัปโหลดรูป QR Code ร้าน
+              <input type="file" id="cfg-qr-file" accept="image/*" onchange="handleQrUpload(event)" class="hidden">
+            </label>
+            <button type="button" onclick="resetDefaultQr()" class="text-[11px] text-mono-sub underline hover:text-mono-ink cursor-pointer">รีเซ็ตรูป QR ตัวอย่าง</button>
+          </div>
+        </div>
+
+        <!-- Section 5: Footer Copyright Text -->
+        <div class="bg-white border border-mono-border rounded-3xl p-4 space-y-2 shadow-soft">
+          <label class="block text-[11px] text-mono-sub">ข้อความฟุตเตอร์ด้านล่าง</label>
+          <input type="text" id="cfg-footer" value="© 2026 MELOU. All rights reserved." class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-mono-border text-xs text-mono-ink focus:outline-none focus:border-mono-accent">
+        </div>
+
+        <!-- Primary Save & Export Buttons -->
+        <div class="space-y-2.5 pt-1">
+          <button type="button" onclick="saveAdminSettings()" class="w-full py-3.5 rounded-full bg-mono-accent text-mono-accentText text-xs sm:text-sm font-bold shadow-card hover:opacity-95 transition-all tap-scale cursor-pointer">
+            บันทึกการตั้งค่า
+          </button>
+          <button type="button" onclick="exportStandaloneHtml()" class="w-full py-3 rounded-full bg-white hover:bg-mono-surface border border-mono-ink text-xs font-bold text-mono-ink transition-all tap-scale cursor-pointer">
+            ดาวน์โหลดไฟล์ index.html (สำหรับอัปโหลดขึ้น GitHub)
+          </button>
+        </div>
+
+        <!-- Section 6: Firebase Realtime Database Sync -->
+        <div class="bg-white border border-mono-border rounded-3xl p-4 space-y-3 shadow-soft">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-bold text-mono-ink">6. ซิงค์ข้อมูลอัตโนมัติทุกโครม (REALTIME)</h3>
+              <p class="text-[10px] text-mono-sub leading-relaxed mt-0.5">ตั้งค่า Firebase Realtime Database ครั้งเดียว แล้วอัปเดตทุกหน้าจอทันทีไม่ต้องอัปไฟล์ใหม่</p>
+            </div>
+            <span id="firebase-status-badge" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold shrink-0">พร้อมเชื่อมต่อ</span>
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-mono-sub mb-1">Database URL (เช่น https://your-project-default-rtdb.firebaseio.com)</label>
+            <input type="url" id="cfg-fb-url" placeholder="https://melou-pay-default-rtdb.asia-southeast1.firebasedatabase.app" class="w-full px-3.5 py-2 rounded-2xl bg-white border border-mono-border text-xs text-mono-ink focus:outline-none focus:border-mono-accent">
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11px] text-mono-sub mb-1">API Key (ไม่บังคับ)</label>
+              <input type="text" id="cfg-fb-apikey" placeholder="AIzaSy..." class="w-full px-3 py-2 rounded-2xl bg-white border border-mono-border text-xs text-mono-ink focus:outline-none focus:border-mono-accent">
+            </div>
+            <div>
+              <label class="block text-[11px] text-mono-sub mb-1">Path ห้องข้อมูลร้าน</label>
+              <input type="text" id="cfg-fb-path" value="melouShopConfig" class="w-full px-3 py-2 rounded-2xl bg-white border border-mono-border text-xs text-mono-ink focus:outline-none focus:border-mono-accent">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <button type="button" onclick="saveAndConnectFirebase()" class="py-2.5 px-2 rounded-2xl bg-mono-accent text-mono-accentText text-[11px] font-bold leading-tight hover:opacity-95 transition-all tap-scale cursor-pointer">
+              บันทึก &amp; เชื่อมต่อ
+            </button>
+            <button type="button" onclick="testFirebaseConnection()" class="py-2.5 px-2 rounded-2xl bg-mono-surface hover:bg-mono-border text-mono-ink text-[11px] font-semibold leading-tight transition-all tap-scale cursor-pointer">
+              ทดสอบการเชื่อมต่อ
+            </button>
+            <button type="button" onclick="syncFirebaseNow()" class="py-2.5 px-2 rounded-2xl bg-mono-surface hover:bg-mono-border text-mono-ink text-[11px] font-semibold leading-tight transition-all tap-scale cursor-pointer">
+              ซิงค์ทันที
+            </button>
+          </div>
+
+          <p id="firebase-status-text" class="text-[10px] text-mono-sub">เชื่อมต่อ Firebase Realtime Database • พร้อมซิงค์ข้อมูล</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- EMBEDDED DEFAULT STATE & COMPLETE APPLICATION LOGIC       -->
+  <!-- ========================================================= -->
+  <script id="melou-embedded-config" type="application/json">
+    {
+      "adminPin": "1234",
+      "themeKey": "blush",
+      "customBg": "",
+      "customAccent": "",
+      "fontFamily": "'Plus Jakarta Sans', 'Anuphan', sans-serif",
+      "bannerBg": "",
+      "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+      "subtitle": "PAY TO MELOU",
+      "title": "MELOU STUDIO",
+      "contact": "line : @052kxtuh",
+      "noteSlip": "ซื้อขายกับ MELOU",
+      "noticeTitle": "รบกวนอ่านก่อนโอนนะคะลูกค้า",
+      "noticeLines": [
+        "กรุณาตรวจสอบชื่อบัญชีและยอดเงินให้ถูกต้องก่อนกดโอนทุกครั้งนะคะ",
+        "โอนเงินเรียบร้อยแล้ว รบกวนส่งสลิปหลักฐานในแชททันทีเพื่อยืนยันออเดอร์ค่ะ",
+        "อย่าลืมใส่ Note Slip \"ซื้อขายกับ MELOU\" เพื่อป้องกันมิจฉาชีพแอบอ้างนะคะ",
+        "ขอสงวนสิทธิ์ไม่รับเปลี่ยนหรือคืนเงินทุกกรณี ยกเว้นความผิดพลาดจากทางร้านค่ะ ♡"
+      ],
+      "bankName": "กรุงไทย ( KTB )",
+      "bankNumber": "248-057-7554",
+      "bankOwner": "น.ส. เมลู สตูดิโอ",
+      "trueMoneyNumber": "000-000-0000",
+      "trueMoneyOwner": "เมลู สตูดิโอ",
+      "promptPayNumber": "000-000-0000",
+      "promptPayOwner": "น.ส. เมลู สตูดิโอ",
+      "qrImage": "",
+      "footerText": "© 2026 MELOU. All rights reserved.",
+      "fbUrl": "",
+      "fbApiKey": "",
+      "fbPath": "melouShopConfig"
+    }
+  </script>
+
+  <script>
+    const THEME_PRESETS = {
+      cloud: {
+        name: 'ขาวคลีน',
+        '--bg-outer': '#F7F6F5',
+        '--bg-dot': '#DFDDD9',
+        '--card-bg': '#FCFCFB',
+        '--banner-start': '#F9F5F6',
+        '--banner-end': '#FCFCFB',
+        '--surface-tint': '#F3F2F1',
+        '--border-color': '#EAE8E6',
+        '--text-main': '#252426',
+        '--text-sub': '#7A777B',
+        '--text-muted': '#A19EA2',
+        '--accent': '#252426',
+        '--accent-text': '#FFFFFF',
+        '--heart-color': '#6B686C',
+        dotColor: '#252426',
+      },
+      sky: {
+        name: 'ฟ้าพาสเทล',
+        '--bg-outer': '#F3F7FB',
+        '--bg-dot': '#D5E3F0',
+        '--card-bg': '#FCFDFE',
+        '--banner-start': '#EAF2FA',
+        '--banner-end': '#FCFDFE',
+        '--surface-tint': '#EDF3F9',
+        '--border-color': '#DCE7F2',
+        '--text-main': '#23303D',
+        '--text-sub': '#667A8E',
+        '--text-muted': '#96A8BA',
+        '--accent': '#6FA3D2',
+        '--accent-text': '#FFFFFF',
+        '--heart-color': '#6FA3D2',
+        dotColor: '#6FA3D2',
+      },
+      blush: {
+        name: 'ชมพูนมสด',
+        '--bg-outer': '#FDF5F7',
+        '--bg-dot': '#F2D7DF',
+        '--card-bg': '#FFFCFD',
+        '--banner-start': '#FBEAF0',
+        '--banner-end': '#FFFCFD',
+        '--surface-tint': '#F9EFF2',
+        '--border-color': '#F0DCE3',
+        '--text-main': '#38252B',
+        '--text-sub': '#87636E',
+        '--text-muted': '#B5949E',
+        '--accent': '#DF8FA4',
+        '--accent-text': '#FFFFFF',
+        '--heart-color': '#DF8FA4',
+        dotColor: '#DF8FA4',
+      },
+      latte: {
+        name: 'ครีมลาเต้',
+        '--bg-outer': '#F7F3EE',
+        '--bg-dot': '#E3D9CE',
+        '--card-bg': '#FDFBF9',
+        '--banner-start': '#F5EDE4',
+        '--banner-end': '#FDFBF9',
+        '--surface-tint': '#F2ECE4',
+        '--border-color': '#E7DDD2',
+        '--text-main': '#362D26',
+        '--text-sub': '#84766B',
+        '--text-muted': '#AEA298',
+        '--accent': '#8C6F58',
+        '--accent-text': '#FFFFFF',
+        '--heart-color': '#9E826B',
+        dotColor: '#9B7E66',
+      },
+      matcha: {
+        name: 'เขียวมัทฉะ',
+        '--bg-outer': '#F3F7F4',
+        '--bg-dot': '#D5E2D8',
+        '--card-bg': '#FCFDFC',
+        '--banner-start': '#EBF3EE',
+        '--banner-end': '#FCFDFC',
+        '--surface-tint': '#ECF3EE',
+        '--border-color': '#D9E6DD',
+        '--text-main': '#233328',
+        '--text-sub': '#637B6A',
+        '--text-muted': '#94AA9B',
+        '--accent': '#6E9478',
+        '--accent-text': '#FFFFFF',
+        '--heart-color': '#6E9478',
+        dotColor: '#6E9478',
+      },
+      lavender: {
+        name: 'ม่วงพาสเทล',
+        '--bg-outer': '#F6F4FB',
+        '--bg-dot': '#DDD7EC',
+        '--card-bg': '#FDFCFE',
+        '--banner-start': '#EFEBF8',
+        '--banner-end': '#FDFCFE',
+        '--surface-tint': '#F1EEF8',
+        '--border-color': '#E2DCF0',
+        '--text-main': '#2C263B',
+        '--text-sub': '#72698A',
+        '--text-muted': '#A199B8',
+        '--accent': '#9683C7',
+        '--accent-text': '#FFFFFF',
+        '--heart-color': '#9683C7',
+        dotColor: '#9683C7',
+      },
+    };
+
+    const STORAGE_KEY_CONFIG = 'melou_shop_config_v2';
+    const SESSION_KEY_ADMIN = 'melou_admin_session_unlocked_v2';
+
+    const DEFAULT_NOTICE_LINES = [
+      'กรุณาตรวจสอบชื่อบัญชีและยอดเงินให้ถูกต้องก่อนกดโอนทุกครั้งนะคะ',
+      'โอนเงินเรียบร้อยแล้ว รบกวนส่งสลิปหลักฐานในแชททันทีเพื่อยืนยันออเดอร์ค่ะ',
+      'อย่าลืมใส่ Note Slip "ซื้อขายกับ MELOU" เพื่อป้องกันมิจฉาชีพแอบอ้างนะคะ',
+      'ขอสงวนสิทธิ์ไม่รับเปลี่ยนหรือคืนเงินทุกกรณี ยกเว้นความผิดพลาดจากทางร้านค่ะ ♡',
+    ];
+
+    // Minimalist SVG Sample QR Code Data URI
+    const DEFAULT_QR_SVG =
+      'data:image/svg+xml;utf8,' +
+      encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+          <rect width="200" height="200" rx="16" fill="#ffffff"/>
+          <g fill="#38252B">
+            <rect x="20" y="20" width="52" height="52" rx="8"/>
+            <rect x="28" y="28" width="36" height="36" rx="4" fill="#ffffff"/>
+            <rect x="36" y="36" width="20" height="20" rx="2"/>
+            <rect x="128" y="20" width="52" height="52" rx="8"/>
+            <rect x="136" y="28" width="36" height="36" rx="4" fill="#ffffff"/>
+            <rect x="144" y="36" width="20" height="20" rx="2"/>
+            <rect x="20" y="128" width="52" height="52" rx="8"/>
+            <rect x="28" y="136" width="36" height="36" rx="4" fill="#ffffff"/>
+            <rect x="36" y="144" width="20" height="20" rx="2"/>
+            <rect x="86" y="24" width="12" height="12" rx="2"/>
+            <rect x="104" y="38" width="12" height="24" rx="2"/>
+            <rect x="86" y="54" width="12" height="16" rx="2"/>
+            <rect x="24" y="88" width="24" height="12" rx="2"/>
+            <rect x="58" y="88" width="16" height="24" rx="2"/>
+            <rect x="88" y="88" width="24" height="24" rx="6" fill="#DF8FA4"/>
+            <rect x="124" y="86" width="16" height="16" rx="2"/>
+            <rect x="150" y="88" width="26" height="12" rx="2"/>
+            <rect x="128" y="114" width="20" height="16" rx="2"/>
+            <rect x="160" y="114" width="16" height="32" rx="2"/>
+            <rect x="86" y="128" width="14" height="26" rx="2"/>
+            <rect x="110" y="142" width="34" height="14" rx="2"/>
+            <rect x="86" y="166" width="28" height="12" rx="2"/>
+            <rect x="126" y="166" width="22" height="12" rx="2"/>
+            <rect x="158" y="160" width="18" height="18" rx="3"/>
+          </g>
+        </svg>
+      `);
+
+    let shopData = JSON.parse(document.getElementById('melou-embedded-config').textContent);
+    let isAdminUnlocked = false;
+    let toastTimer = null;
+
+    // ---------------------------------------------------------
+    // TOAST & CLIPBOARD HELPERS
+    // ---------------------------------------------------------
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-message');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-3', 'pointer-events-none');
+      toast.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 2400);
+    }
+
+    function hideToast() {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.classList.add('opacity-0', '-translate-y-3', 'pointer-events-none');
+      toast.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+    }
+
+    function copyTextValue(text, successMsg) {
+      const cleanText = String(text || '').trim();
+      if (!cleanText) return;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = cleanText;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'คัดลอกเรียบร้อยแล้ว ♡');
+      } catch (err) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(cleanText).then(() => {
+            showToast(successMsg || 'คัดลอกเรียบร้อยแล้ว ♡');
+          });
+        }
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // ---------------------------------------------------------
+    // ADMIN AUTHENTICATION & ACCESS GATE (STRICTLY ADMIN ONLY)
+    // ---------------------------------------------------------
+    function requireAdmin(actionLabel) {
+      if (!isAdminUnlocked) {
+        showToast(`${actionLabel || 'แก้ไขข้อมูล'}ได้เฉพาะแอดมินเท่านั้น`);
+        return false;
+      }
+      return true;
+    }
+
+    function syncAdminControlsVisibility() {
+      const pillLabel = document.getElementById('admin-pill-label');
+
+      if (isAdminUnlocked) {
+        if (pillLabel) pillLabel.textContent = 'admin (ปลดล็อก)';
+      } else {
+        closeAdminSettingsModal();
+        if (pillLabel) pillLabel.textContent = 'admin';
+      }
+    }
+
+    function handleAdminButtonClick() {
+      if (isAdminUnlocked) {
+        openAdminSettingsModal();
+      } else {
+        openPinModal();
+      }
+    }
+
+    function openPinModal() {
+      const modal = document.getElementById('pin-modal');
+      const input = document.getElementById('pin-login-input');
+      input.value = '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closePinModal() {
+      const modal = document.getElementById('pin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitPinLogin(event) {
+      event.preventDefault();
+      const enteredPin = document.getElementById('pin-login-input').value.trim();
+      const expectedPin = String(shopData.adminPin || '1234').trim();
+
+      if (enteredPin === expectedPin) {
+        isAdminUnlocked = true;
+        try {
+          sessionStorage.setItem(SESSION_KEY_ADMIN, '1');
+        } catch (err) {}
+        closePinModal();
+        syncAdminControlsVisibility();
+        openAdminSettingsModal();
+        showToast('ปลดล็อกสิทธิ์แอดมินเรียบร้อยแล้ว ♡');
+      } else {
+        showToast('รหัสผ่าน PIN ไม่ถูกต้อง กรุณาลองใหม่');
+        document.getElementById('pin-login-input').select();
+      }
+    }
+
+    function lockAdminMode() {
+      isAdminUnlocked = false;
+      try {
+        sessionStorage.removeItem(SESSION_KEY_ADMIN);
+      } catch (err) {}
+      syncAdminControlsVisibility();
+      showToast('ล็อคสิทธิ์แอดมินแล้ว กลับสู่โหมดลูกค้า');
+    }
+
+    // ---------------------------------------------------------
+    // THEME, BANNER ("เปลี่ยนปก") & FONT CUSTOMIZATION (ADMIN ONLY)
+    // ---------------------------------------------------------
+    function toggleQuickThemePopover() {
+      if (!requireAdmin('เปลี่ยนโทนสี')) return;
+      document.getElementById('banner-bg-popover').classList.add('hidden');
+      document.getElementById('quick-theme-popover').classList.toggle('hidden');
+    }
+
+    function applyThemeVariables(key, customBg, customAccent) {
+      const preset = THEME_PRESETS[key] || THEME_PRESETS.blush;
+      const root = document.documentElement;
+
+      Object.keys(preset).forEach((prop) => {
+        if (prop.startsWith('--')) {
+          root.style.setProperty(prop, preset[prop]);
+        }
+      });
+
+      if (customBg) {
+        root.style.setProperty('--bg-outer', customBg);
+        root.style.setProperty('--banner-start', customBg);
+      }
+      if (customAccent) {
+        root.style.setProperty('--accent', customAccent);
+        root.style.setProperty('--heart-color', customAccent);
+      }
+
+      const activeDotColor = customAccent || preset.dotColor;
+      const cfgAccent = document.getElementById('cfg-accent-color');
+      const cfgBg = document.getElementById('cfg-bg-color');
+      if (cfgAccent) cfgAccent.value = activeDotColor;
+      if (cfgBg) cfgBg.value = customBg || preset['--bg-outer'];
+
+      document.querySelectorAll('.theme-pill-btn').forEach((btn) => {
+        if (btn.dataset.themeKey === key) {
+          btn.classList.add('ring-2', 'ring-mono-accent', 'bg-mono-surface/70');
+        } else {
+          btn.classList.remove('ring-2', 'ring-mono-accent', 'bg-mono-surface/70');
+        }
+      });
+    }
+
+    function applyThemePreset(key) {
+      if (!requireAdmin('เปลี่ยนโทนสี')) return;
+      shopData.themeKey = key;
+      shopData.customBg = '';
+      shopData.customAccent = '';
+      applyThemeVariables(key, '', '');
+      persistLocalConfig();
+      const presetName = THEME_PRESETS[key] ? THEME_PRESETS[key].name : key;
+      showToast(`เปลี่ยนโทนสีเป็น "${presetName}" แล้ว ♡`);
+    }
+
+    function applyCustomAccentColor(hex) {
+      if (!requireAdmin('เปลี่ยนสีปุ่ม')) return;
+      shopData.customAccent = hex;
+      applyThemeVariables(shopData.themeKey, shopData.customBg, hex);
+      persistLocalConfig();
+      showToast('อัปเดตสีปุ่มและหัวใจแล้ว ♡');
+    }
+
+    function applyCustomBgColor(hex) {
+      if (!requireAdmin('เปลี่ยนสีพื้นหลัง')) return;
+      shopData.customBg = hex;
+      applyThemeVariables(shopData.themeKey, hex, shopData.customAccent);
+      persistLocalConfig();
+      showToast('อัปเดตสีพื้นหลังแล้ว ♡');
+    }
+
+    function applyFontChoice(fontCss) {
+      if (!requireAdmin('เปลี่ยนฟอนต์')) return;
+      shopData.fontFamily = fontCss;
+      document.documentElement.style.setProperty('--font-main', fontCss);
+      persistLocalConfig();
+      showToast('เปลี่ยนรูปแบบฟอนต์แล้ว ♡');
+    }
+
+    // Banner Changer ("เปลี่ยนปก" - Strictly Admin Only)
+    function setBannerBackgroundImage(src) {
+      const banner = document.getElementById('main-banner');
+      if (!banner) return;
+      if (src) {
+        banner.style.backgroundImage = `url("${src}")`;
+        banner.classList.add('has-custom-bg');
+      } else {
+        banner.style.backgroundImage = '';
+        banner.classList.remove('has-custom-bg');
+      }
+    }
+
+    function handleBannerFileUpload(event) {
+      if (!requireAdmin('เปลี่ยนปก')) {
+        if (event && event.target) event.target.value = '';
+        return;
+      }
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        shopData.bannerBg = e.target.result;
+        setBannerBackgroundImage(shopData.bannerBg);
+        persistLocalConfig();
+        showToast('เปลี่ยนปกหน้าเว็บเรียบร้อยแล้ว ♡');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function applyBannerUrl() {
+      if (!requireAdmin('เปลี่ยนปก')) return;
+      const url = document.getElementById('banner-url-input').value.trim();
+      if (!url) {
+        showToast('กรุณาวางลิงก์รูปปกก่อนครับ');
+        return;
+      }
+      shopData.bannerBg = url;
+      setBannerBackgroundImage(url);
+      persistLocalConfig();
+      showToast('เปลี่ยนปกหน้าเว็บเรียบร้อยแล้ว ♡');
+    }
+
+    function resetBannerBackground() {
+      if (!requireAdmin('เปลี่ยนปก')) return;
+      shopData.bannerBg = '';
+      setBannerBackgroundImage('');
+      document.getElementById('banner-url-input').value = '';
+      document.getElementById('banner-file-input').value = '';
+      persistLocalConfig();
+      showToast('คืนค่าพื้นหลังหน้าปกเดิมแล้ว');
+    }
+
+    // ---------------------------------------------------------
+    // RENDER & ADMIN SETTINGS FORM BINDING
+    // ---------------------------------------------------------
+    function renderShopUI() {
+      applyThemeVariables(shopData.themeKey, shopData.customBg, shopData.customAccent);
+      document.documentElement.style.setProperty('--font-main', shopData.fontFamily || "'Plus Jakarta Sans', 'Anuphan', sans-serif");
+      setBannerBackgroundImage(shopData.bannerBg || '');
+
+      const avatarImg = document.getElementById('display-avatar');
+      const fallbackAvatar = document.getElementById('fallback-avatar');
+      if (shopData.avatar) {
+        avatarImg.src = shopData.avatar;
+        avatarImg.classList.remove('hidden');
+        fallbackAvatar.classList.add('hidden');
+      } else {
+        avatarImg.classList.add('hidden');
+        fallbackAvatar.classList.remove('hidden');
+      }
+
+      document.getElementById('display-subtitle').textContent = shopData.subtitle || 'PAY TO MELOU';
+      document.getElementById('display-title').textContent = shopData.title || 'MELOU STUDIO';
+      document.getElementById('display-contact').textContent = shopData.contact || '';
+      document.getElementById('display-note-slip').textContent = shopData.noteSlip || '';
+      document.getElementById('display-footer').textContent = shopData.footerText || '© 2026 MELOU. All rights reserved.';
+
+      // Notice Accordion
+      document.getElementById('display-notice-title').textContent = shopData.noticeTitle || 'รบกวนอ่านก่อนโอนนะคะลูกค้า';
+      const noticeList = document.getElementById('display-notice-list');
+      const lines = Array.isArray(shopData.noticeLines) && shopData.noticeLines.length ? shopData.noticeLines : DEFAULT_NOTICE_LINES;
+      noticeList.innerHTML = lines.map((line) => `<li>${escapeHtml(line)}</li>`).join('');
+
+      // Payment Channels & Modals
+      document.getElementById('card-bank-name').textContent = shopData.bankName || 'กรุงไทย ( KTB )';
+      document.getElementById('modal-bank-name').textContent = shopData.bankName || 'กรุงไทย ( KTB )';
+      document.getElementById('modal-bank-number').textContent = shopData.bankNumber || '';
+      document.getElementById('modal-bank-owner').textContent = shopData.bankOwner || '';
+
+      document.getElementById('modal-tm-number').textContent = shopData.trueMoneyNumber || '';
+      document.getElementById('modal-tm-owner').textContent = shopData.trueMoneyOwner || '';
+
+      document.getElementById('modal-pp-number').textContent = shopData.promptPayNumber || '';
+      document.getElementById('modal-pp-owner').textContent = shopData.promptPayOwner || '';
+      document.getElementById('modal-qr-image').src = shopData.qrImage || DEFAULT_QR_SVG;
+    }
+
+    function populateAdminForm() {
+      document.getElementById('cfg-admin-pin').value = shopData.adminPin || '1234';
+      document.getElementById('cfg-font-family').value = shopData.fontFamily || "'Plus Jakarta Sans', 'Anuphan', sans-serif";
+      const bannerUrlInput = document.getElementById('banner-url-input');
+      if (bannerUrlInput) {
+        bannerUrlInput.value = shopData.bannerBg && !shopData.bannerBg.startsWith('data:') ? shopData.bannerBg : '';
+      }
+      document.getElementById('cfg-avatar-preview').src = shopData.avatar || '';
+      document.getElementById('cfg-subtitle').value = shopData.subtitle || '';
+      document.getElementById('cfg-title').value = shopData.title || '';
+      document.getElementById('cfg-contact').value = shopData.contact || '';
+      document.getElementById('cfg-note-slip').value = shopData.noteSlip || '';
+
+      document.getElementById('cfg-notice-title').value = shopData.noticeTitle || '';
+      const lines = Array.isArray(shopData.noticeLines) && shopData.noticeLines.length ? shopData.noticeLines : DEFAULT_NOTICE_LINES;
+      document.getElementById('cfg-notice-lines').value = lines.join('\n');
+
+      document.getElementById('cfg-bank-name').value = shopData.bankName || '';
+      document.getElementById('cfg-bank-number').value = shopData.bankNumber || '';
+      document.getElementById('cfg-bank-owner').value = shopData.bankOwner || '';
+
+      document.getElementById('cfg-tm-number').value = shopData.trueMoneyNumber || '';
+      document.getElementById('cfg-tm-owner').value = shopData.trueMoneyOwner || '';
+      document.getElementById('cfg-pp-number').value = shopData.promptPayNumber || '';
+      document.getElementById('cfg-pp-owner').value = shopData.promptPayOwner || '';
+
+      document.getElementById('cfg-footer').value = shopData.footerText || '';
+      document.getElementById('cfg-fb-url').value = shopData.fbUrl || '';
+      document.getElementById('cfg-fb-apikey').value = shopData.fbApiKey || '';
+      document.getElementById('cfg-fb-path').value = shopData.fbPath || 'melouShopConfig';
+    }
+
+    function openAdminSettingsModal() {
+      if (!requireAdmin('เปิดหน้าตั้งค่า')) return;
+      populateAdminForm();
+      const modal = document.getElementById('admin-settings-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAdminSettingsModal() {
+      const modal = document.getElementById('admin-settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleCfgPinVisibility() {
+      const input = document.getElementById('cfg-admin-pin');
+      const btn = document.getElementById('cfg-pin-toggle-btn');
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'ซ่อน';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'แสดง';
+      }
+    }
+
+    function handleAvatarUpload(event) {
+      if (!requireAdmin('เปลี่ยนรูปโปรไฟล์')) return;
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        shopData.avatar = e.target.result;
+        document.getElementById('cfg-avatar-preview').src = shopData.avatar;
+        renderShopUI();
+        showToast('อัปโหลดรูปโปรไฟล์ร้านแล้ว ♡');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetDefaultAvatar() {
+      if (!requireAdmin('รีเซ็ตรูปโปรไฟล์')) return;
+      shopData.avatar = '';
+      document.getElementById('cfg-avatar-preview').src = '';
+      renderShopUI();
+      showToast('ใช้โลโก้มินิมอลเริ่มต้นแล้ว');
+    }
+
+    function addNoticeLine() {
+      if (!requireAdmin('เพิ่มบรรทัด')) return;
+      const area = document.getElementById('cfg-notice-lines');
+      area.value = area.value.trim() + '\nข้อความแจ้งเตือนเพิ่มเติม ♡';
+      area.focus();
+    }
+
+    function resetNoticeLines() {
+      if (!requireAdmin('รีเซ็ตข้อความ')) return;
+      document.getElementById('cfg-notice-lines').value = DEFAULT_NOTICE_LINES.join('\n');
+      showToast('รีเซ็ตข้อความอ่านก่อนโอนเดิมแล้ว');
+    }
+
+    function handleQrUpload(event) {
+      if (!requireAdmin('อัปโหลด QR Code')) return;
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        shopData.qrImage = e.target.result;
+        renderShopUI();
+        showToast('อัปโหลดรูป QR Code ร้านเรียบร้อยแล้ว ♡');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetDefaultQr() {
+      if (!requireAdmin('รีเซ็ตรูป QR')) return;
+      shopData.qrImage = '';
+      renderShopUI();
+      showToast('รีเซ็ตรูป QR ตัวอย่างแล้ว');
+    }
+
+    function collectAdminFormData() {
+      const newPin = document.getElementById('cfg-admin-pin').value.trim();
+      if (newPin) shopData.adminPin = newPin;
+
+      shopData.subtitle = document.getElementById('cfg-subtitle').value.trim();
+      shopData.title = document.getElementById('cfg-title').value.trim();
+      shopData.contact = document.getElementById('cfg-contact').value.trim();
+      shopData.noteSlip = document.getElementById('cfg-note-slip').value.trim();
+
+      shopData.noticeTitle = document.getElementById('cfg-notice-title').value.trim();
+      const rawLines = document.getElementById('cfg-notice-lines').value
+        .split('\n')
+        .map((l) => l.trim())
+        .filter(Boolean);
+      shopData.noticeLines = rawLines.length ? rawLines : [...DEFAULT_NOTICE_LINES];
+
+      shopData.bankName = document.getElementById('cfg-bank-name').value.trim();
+      shopData.bankNumber = document.getElementById('cfg-bank-number').value.trim();
+      shopData.bankOwner = document.getElementById('cfg-bank-owner').value.trim();
+
+      shopData.trueMoneyNumber = document.getElementById('cfg-tm-number').value.trim();
+      shopData.trueMoneyOwner = document.getElementById('cfg-tm-owner').value.trim();
+      shopData.promptPayNumber = document.getElementById('cfg-pp-number').value.trim();
+      shopData.promptPayOwner = document.getElementById('cfg-pp-owner').value.trim();
+
+      shopData.footerText = document.getElementById('cfg-footer').value.trim();
+      shopData.fbUrl = document.getElementById('cfg-fb-url').value.trim();
+      shopData.fbApiKey = document.getElementById('cfg-fb-apikey').value.trim();
+      shopData.fbPath = document.getElementById('cfg-fb-path').value.trim() || 'melouShopConfig';
+    }
+
+    function persistLocalConfig() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CONFIG, JSON.stringify(shopData));
+      } catch (err) {
+        // Ignore quota limits if large base64 images are used
+      }
+    }
+
+    async function saveAdminSettings() {
+      if (!requireAdmin('บันทึกการตั้งค่า')) return;
+      collectAdminFormData();
+      persistLocalConfig();
+      renderShopUI();
+
+      if (shopData.fbUrl) {
+        await pushConfigToFirebase();
+      }
+      showToast('บันทึกการตั้งค่าเรียบร้อยแล้ว ♡');
+    }
+
+    // Export standalone index.html with current shopData baked in for GitHub
+    function exportStandaloneHtml() {
+      if (!requireAdmin('ดาวน์โหลดไฟล์')) return;
+      collectAdminFormData();
+      persistLocalConfig();
+      renderShopUI();
+
+      const clonedDoc = document.documentElement.cloneNode(true);
+      // Ensure exported file always starts locked for public visitors
+      const adminModal = clonedDoc.querySelector('#admin-settings-modal');
+      const pinModal = clonedDoc.querySelector('#pin-modal');
+      const pillLabel = clonedDoc.querySelector('#admin-pill-label');
+
+      if (adminModal) { adminModal.classList.add('hidden'); adminModal.classList.remove('flex'); }
+      if (pinModal) { pinModal.classList.add('hidden'); pinModal.classList.remove('flex'); }
+      if (pillLabel) { pillLabel.textContent = 'admin'; }
+
+      const configScript = clonedDoc.querySelector('#melou-embedded-config');
+      if (configScript) {
+        configScript.textContent = JSON.stringify(shopData, null, 2);
+      }
+
+      const fullHtml = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+      const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('ดาวน์โหลดไฟล์ index.html เรียบร้อยแล้ว ♡');
+    }
+
+    // ---------------------------------------------------------
+    // FIREBASE REALTIME DATABASE REST SYNC
+    // ---------------------------------------------------------
+    function buildFirebaseEndpoint() {
+      let baseUrl = (shopData.fbUrl || '').trim().replace(/\/+$/, '');
+      if (!baseUrl) return '';
+      const path = (shopData.fbPath || 'melouShopConfig').trim().replace(/^\/+|\/+$/g, '');
+      let endpoint = `${baseUrl}/${path}.json`;
+      if (shopData.fbApiKey) {
+        endpoint += `?auth=${encodeURIComponent(shopData.fbApiKey.trim())}`;
+      }
+      return endpoint;
+    }
+
+    function updateFirebaseStatus(badgeText, detailText, isError) {
+      const badge = document.getElementById('firebase-status-badge');
+      const text = document.getElementById('firebase-status-text');
+      if (badge) {
+        badge.textContent = badgeText;
+        badge.className = isError
+          ? 'px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-[10px] font-bold shrink-0'
+          : 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold shrink-0';
+      }
+      if (text) text.textContent = detailText;
+    }
+
+    async function pushConfigToFirebase() {
+      const endpoint = buildFirebaseEndpoint();
+      if (!endpoint) return false;
+      try {
+        const res = await fetch(endpoint, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(shopData),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const nowStr = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+        updateFirebaseStatus('ซิงค์เรียลไทม์แล้ว', `เชื่อมต่อ Firebase Realtime Database สำเร็จ • อัปเดตล่าสุดเมื่อ ${nowStr}`, false);
+        return true;
+      } catch (err) {
+        updateFirebaseStatus('เชื่อมต่อไม่สำเร็จ', 'ไม่สามารถบันทึกขึ้น Firebase ได้ กรุณาตรวจสอบ URL หรือ Rules', true);
+        return false;
+      }
+    }
+
+    async function pullConfigFromFirebase(silent) {
+      const endpoint = buildFirebaseEndpoint();
+      if (!endpoint) return false;
+      try {
+        const res = await fetch(endpoint);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const remoteData = await res.json();
+        if (remoteData && typeof remoteData === 'object') {
+          shopData = { ...shopData, ...remoteData };
+          persistLocalConfig();
+          renderShopUI();
+          if (isAdminUnlocked) populateAdminForm();
+        }
+        const nowStr = new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' });
+        updateFirebaseStatus('ซิงค์เรียลไทม์แล้ว', `เชื่อมต่อ Firebase Realtime Database สำเร็จ • ซิงค์เมื่อ ${nowStr}`, false);
+        if (!silent) showToast('ซิงค์ข้อมูลจาก Firebase เรียบร้อยแล้ว ♡');
+        return true;
+      } catch (err) {
+        updateFirebaseStatus('เชื่อมต่อไม่สำเร็จ', 'ดึงข้อมูลจาก Firebase ไม่สำเร็จ กรุณาตรวจสอบ Database URL', true);
+        if (!silent) showToast('เชื่อมต่อ Firebase ไม่สำเร็จ');
+        return false;
+      }
+    }
+
+    async function saveAndConnectFirebase() {
+      if (!requireAdmin('เชื่อมต่อ Firebase')) return;
+      collectAdminFormData();
+      persistLocalConfig();
+      if (!shopData.fbUrl) {
+        showToast('กรุณากรอก Database URL ก่อนครับ');
+        return;
+      }
+      const ok = await pushConfigToFirebase();
+      if (ok) showToast('บันทึก & เชื่อมต่อ Firebase สำเร็จ ♡');
+    }
+
+    async function testFirebaseConnection() {
+      if (!requireAdmin('ทดสอบการเชื่อมต่อ')) return;
+      collectAdminFormData();
+      if (!shopData.fbUrl) {
+        showToast('กรุณากรอก Database URL ก่อนครับ');
+        return;
+      }
+      await pullConfigFromFirebase(false);
+    }
+
+    async function syncFirebaseNow() {
+      if (!requireAdmin('ซิงค์ข้อมูล')) return;
+      collectAdminFormData();
+      if (!shopData.fbUrl) {
+        showToast('กรุณากรอก Database URL ก่อนครับ');
+        return;
+      }
+      const ok = await pushConfigToFirebase();
+      if (ok) showToast('ซิงค์ข้อมูลขึ้นทุกหน้าจอทันทีแล้ว ♡');
+    }
+
+    // ---------------------------------------------------------
+    // PUBLIC CUSTOMER INTERACTIONS (ACCORDION, PAYMENT MODALS, FX)
+    // ---------------------------------------------------------
+    function toggleNoticeAccordion() {
+      const body = document.getElementById('notice-body');
+      const chevron = document.getElementById('notice-chevron');
+      const isHidden = body.classList.contains('hidden');
+      if (isHidden) {
+        body.classList.remove('hidden');
+        chevron.classList.add('rotate-180');
+      } else {
+        body.classList.add('hidden');
+        chevron.classList.remove('rotate-180');
+      }
+    }
+
+    function openPaymentModal(channel) {
+      const modal = document.getElementById('payment-modal');
+      ['bank', 'truemoney', 'qr'].forEach((type) => {
+        document.getElementById(`modal-view-${type}`).classList.add('hidden');
+      });
+      document.getElementById(`modal-view-${channel}`).classList.remove('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePaymentModal() {
+      const modal = document.getElementById('payment-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function downloadQrImage() {
+      const src = shopData.qrImage || DEFAULT_QR_SVG;
+      const a = document.createElement('a');
+      a.href = src;
+      a.download = 'MELOU-QR-Payment.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('บันทึกรูป QR Code แล้ว ♡');
+    }
+
+    // Ambient Music & Floating Hearts
+    let fxEnabled = false;
+    let heartInterval = null;
+
+    function spawnHeart() {
+      const layer = document.getElementById('hearts-layer');
+      if (!layer) return;
+      const heart = document.createElement('div');
+      heart.className = 'floating-heart';
+      const size = Math.floor(Math.random() * 11) + 14;
+      const left = (Math.random() * 90 + 5).toFixed(2) + '%';
+      const dur = (Math.random() * 4.5 + 9.5).toFixed(1) + 's';
+      const sway = Math.floor(Math.random() * 34 - 17) + 'px';
+      const rot = Math.floor(Math.random() * 30 - 15) + 'deg';
+      const maxOp = (Math.random() * 0.32 + 0.38).toFixed(2);
+      const stroke = getComputedStyle(document.documentElement).getPropertyValue('--heart-color').trim() || '#DF8FA4';
+
+      heart.style.left = left;
+      heart.style.setProperty('--dur', dur);
+      heart.style.setProperty('--sway', sway);
+      heart.style.setProperty('--rot', rot);
+      heart.style.setProperty('--max-op', maxOp);
+
+      heart.innerHTML = `
+        <svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${stroke}" stroke-width="1.7">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z"></path>
+        </svg>
+      `;
+      layer.appendChild(heart);
+      setTimeout(() => heart.remove(), parseFloat(dur) * 1000);
+    }
+
+    function toggleAmbientEffects() {
+      const audio = document.getElementById('bgmAudio');
+      fxEnabled = !fxEnabled;
+      if (fxEnabled) {
+        if (audio) audio.play().catch(() => {});
+        spawnHeart();
+        heartInterval = setInterval(spawnHeart, 1100);
+        showToast('เปิดเพลงพื้นหลัง & หัวใจลอยแล้ว ♡');
+      } else {
+        if (audio) audio.pause();
+        clearInterval(heartInterval);
+        heartInterval = null;
+        showToast('ปิดเพลงพื้นหลัง & หัวใจลอยแล้ว');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Close popovers & backdrops when clicking outside
+    document.addEventListener('click', (e) => {
+      if (e.target === document.getElementById('payment-modal')) closePaymentModal();
+      if (e.target === document.getElementById('pin-modal')) closePinModal();
+      if (e.target === document.getElementById('admin-settings-modal')) closeAdminSettingsModal();
+    });
+
+    // Initialize Application
+    (function init() {
+      try {
+        const savedRaw = localStorage.getItem(STORAGE_KEY_CONFIG);
+        if (savedRaw) {
+          const parsed = JSON.parse(savedRaw);
+          if (parsed && typeof parsed === 'object') {
+            shopData = { ...shopData, ...parsed };
+          }
+        }
+      } catch (err) {}
+
+      try {
+        isAdminUnlocked = sessionStorage.getItem(SESSION_KEY_ADMIN) === '1';
+      } catch (err) {
+        isAdminUnlocked = false;
+      }
+
+      renderShopUI();
+      syncAdminControlsVisibility();
+
+      if (shopData.fbUrl) {
+        pullConfigFromFirebase(true);
+      }
+    })();
+  </script>
+</body>
+</html>
